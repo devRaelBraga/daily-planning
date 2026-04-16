@@ -37,7 +37,9 @@ export async function getPlanningById(id: string): Promise<DailyPlanningWithRela
  * @param date - The date to create planning for
  * @returns ServiceResult containing the created planning or an error
  */
-export async function createPlanning(date: Date): Promise<ServiceResult<DailyPlanningWithRelations>> {
+export async function createPlanning(
+  date: Date
+): Promise<ServiceResult<DailyPlanningWithRelations>> {
   const existingPlanning = await planningRepository.findByDate(date);
 
   if (existingPlanning) {

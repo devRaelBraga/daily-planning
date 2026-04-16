@@ -96,10 +96,7 @@ export async function deleteById(id: string): Promise<Task> {
  * @param statuses - Array of statuses to filter by
  * @returns Array of tasks matching the statuses
  */
-export async function findByStatuses(
-  planningId: string,
-  statuses: TaskStatus[]
-): Promise<Task[]> {
+export async function findByStatuses(planningId: string, statuses: TaskStatus[]): Promise<Task[]> {
   const tasks = await prisma.task.findMany({
     where: {
       dailyPlanningId: planningId,

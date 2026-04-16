@@ -41,6 +41,7 @@ export async function create(data: CreateMeetingInput): Promise<Meeting> {
       dailyPlanningId: data.dailyPlanningId,
       title: data.title,
       time: data.time,
+      durationMinutes: data.durationMinutes,
       order: data.order ?? maxOrder + 1,
     },
   });
@@ -60,6 +61,7 @@ export async function update(id: string, data: UpdateMeetingInput): Promise<Meet
     data: {
       ...(data.title !== undefined && { title: data.title }),
       ...(data.time !== undefined && { time: data.time }),
+      ...(data.durationMinutes !== undefined && { durationMinutes: data.durationMinutes }),
       ...(data.done !== undefined && { done: data.done }),
       ...(data.order !== undefined && { order: data.order }),
     },

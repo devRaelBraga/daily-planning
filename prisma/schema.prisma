@@ -47,6 +47,7 @@ model Meeting {
   dailyPlanningId String
   title           String
   time            String?
+  durationMinutes Int?
   done            Boolean       @default(false)
   order           Int           @default(0)
   createdAt       DateTime      @default(now())

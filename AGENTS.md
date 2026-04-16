@@ -72,7 +72,6 @@
 - Always add JSDoc to functions.
 - Every function must include: purpose, parameters, return value, and possible errors.
 
-
 ## Observability
 
 - Log key steps in flow.

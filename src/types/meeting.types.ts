@@ -6,6 +6,7 @@ export interface Meeting {
   readonly dailyPlanningId: string;
   readonly title: string;
   readonly time: string | null;
+  readonly durationMinutes: number | null;
   readonly done: boolean;
   readonly order: number;
   readonly createdAt: Date;
@@ -18,6 +19,7 @@ export interface CreateMeetingInput {
   readonly dailyPlanningId: string;
   readonly title: string;
   readonly time?: string;
+  readonly durationMinutes?: number;
   readonly order?: number;
 }
 
@@ -27,6 +29,7 @@ export interface CreateMeetingInput {
 export interface UpdateMeetingInput {
   readonly title?: string;
   readonly time?: string | null;
+  readonly durationMinutes?: number | null;
   readonly done?: boolean;
   readonly order?: number;
 }

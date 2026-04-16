@@ -79,10 +79,7 @@ export async function updateTask(
  * @param minutes - Minutes to add
  * @returns ServiceResult containing the updated task or an error
  */
-export async function addTimeToTask(
-  taskId: string,
-  minutes: number
-): Promise<ServiceResult<Task>> {
+export async function addTimeToTask(taskId: string, minutes: number): Promise<ServiceResult<Task>> {
   if (minutes <= 0) {
     return {
       success: false,

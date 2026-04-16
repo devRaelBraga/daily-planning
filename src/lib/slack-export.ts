@@ -1,12 +1,13 @@
 import type { Task, Meeting, TaskStatus } from '@/types';
 
 /**
- * Status to Slack emoji mapping.
+ * Status to Slack emoji mapping (shown at end of line).
+ * TODO status has no emoji.
  */
 const STATUS_EMOJI_MAP: Record<TaskStatus, string> = {
   DONE: ':white_check_mark:',
   IN_PROGRESS: ':loading:',
-  TODO: ':hourglass:',
+  TODO: '',
   BLOCKED: ':x:',
 };
 
@@ -17,7 +18,7 @@ interface SlackExportOptions {
 
 /**
  * Generates a Slack-formatted export string for a daily planning.
- * Groups tasks by category and separates blocked tasks.
+ * Format matches the Brazilian Portuguese standard used at the company.
  * @param options - Tasks and meetings to export
  * @returns Formatted string ready for Slack
  */
@@ -25,40 +26,22 @@ export function generateSlackExport(options: SlackExportOptions): string {
   const { tasks, meetings } = options;
   const lines: string[] = [];
 
-  const blockedTasks = tasks.filter((t) => t.status === 'BLOCKED');
-  const nonBlockedTasks = tasks.filter((t) => t.status !== 'BLOCKED');
+  lines.push('Planejamento:');
+  lines.push('');
 
-  const tasksByCategory = groupByCategory(nonBlockedTasks);
-
-  for (const [category, categoryTasks] of Object.entries(tasksByCategory)) {
-    const categoryHeader = category || 'General';
-    lines.push(`*${categoryHeader}:*`);
-
-    for (const task of categoryTasks) {
-      const emoji = STATUS_EMOJI_MAP[task.status];
-      const timeStr = formatTimeSpent(task.totalTimeSpentMinutes);
-      const timeSuffix = timeStr ? ` (${timeStr})` : '';
-      lines.push(`${emoji} ${task.title}${timeSuffix}`);
-    }
-
-    lines.push('');
-  }
-
-  if (blockedTasks.length > 0) {
-    lines.push('*On Hold:*');
-    for (const task of blockedTasks) {
-      const emoji = STATUS_EMOJI_MAP.BLOCKED;
-      lines.push(`${emoji} ${task.title}`);
-    }
-    lines.push('');
+  for (const task of tasks) {
+    const emoji = STATUS_EMOJI_MAP[task.status];
+    const emojiSuffix = emoji ? ` ${emoji}` : '';
+    lines.push(`- ${task.title}${emojiSuffix}`);
   }
 
   if (meetings.length > 0) {
-    lines.push('*Meetings:*');
+    lines.push('');
+    lines.push('Reuniões:');
+
     for (const meeting of meetings) {
-      const doneEmoji = meeting.done ? ':white_check_mark:' : ':calendar:';
-      const timeStr = meeting.time ? ` @ ${meeting.time}` : '';
-      lines.push(`${doneEmoji} ${meeting.title}${timeStr}`);
+      const doneEmoji = meeting.done ? ' :white_check_mark:' : '';
+      lines.push(`- ${meeting.title}${doneEmoji}`);
     }
   }
 

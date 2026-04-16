@@ -9,17 +9,20 @@ import type { Meeting, ServiceResult } from '@/types';
  * @param planningId - The planning ID
  * @param title - Meeting title
  * @param time - Optional meeting time
+ * @param durationMinutes - Optional meeting duration in minutes
  * @returns ServiceResult with the created meeting or an error
  */
 export async function createMeetingAction(
   planningId: string,
   title: string,
-  time?: string
+  time?: string,
+  durationMinutes?: number
 ): Promise<ServiceResult<Meeting>> {
   const result = await meetingService.createMeeting({
     dailyPlanningId: planningId,
     title,
     time,
+    durationMinutes,
   });
 
   if (result.success) {
@@ -40,6 +43,7 @@ export async function updateMeetingAction(
   data: {
     title?: string;
     time?: string | null;
+    durationMinutes?: number | null;
     done?: boolean;
   }
 ): Promise<ServiceResult<Meeting>> {

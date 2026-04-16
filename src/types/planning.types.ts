@@ -1,4 +1,4 @@
-import type { Task } from './task.types';
+import type { TaskWithComments } from './task.types';
 import type { Meeting } from './meeting.types';
 
 /**
@@ -15,7 +15,7 @@ export interface DailyPlanning {
  * DailyPlanning with related tasks and meetings.
  */
 export interface DailyPlanningWithRelations extends DailyPlanning {
-  readonly tasks: readonly Task[];
+  readonly tasks: readonly TaskWithComments[];
   readonly meetings: readonly Meeting[];
 }
 
